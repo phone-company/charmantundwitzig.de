@@ -1,0 +1,6 @@
+# Vorschau auf die nächste Folge. Hinter die Doppelpunkte schreiben.
+# Titel leer lassen = "Die nächste Folge ist in Arbeit".
+# Am Tag nach dem Datum verschwindet die Vorschau von selbst.
+Datum: 
+Titel: 
+Text: 
