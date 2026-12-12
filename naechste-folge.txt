@@ -1,6 +1,12 @@
 # Vorschau auf die nächste Folge. Hinter die Doppelpunkte schreiben.
 # Titel leer lassen = "Die nächste Folge ist in Arbeit".
 # Am Tag nach dem Datum verschwindet die Vorschau von selbst.
-Datum: 
-Titel: 
-Text: 
+Datum: Demnächst
+Titel: Früher wurden wir vor dem Fernseher geparkt!
+Text: Erinnert ihr euch noch? Nach der Schule ab vor die Glotze, und schon waren wir mittendrin in einer Welt voller cooler Typen, wilder Verfolgungsjagden und ziemlich ungewöhnlicher Problemlösungen. Ob Colt Seavers, Hannibal und sein A-Team, die Intrigen bei Dallas oder MacGyver mit seiner berühmten Büroklammer – das waren Serien, die irgendwie zu unserer Kindheit gehörten.
+
+Wir schwelgen in Erinnerungen, kramen alte Serienhelden hervor und fragen uns, was diese Sendungen eigentlich so besonders gemacht hat. Welche Titelmelodien haben wir heute noch im Ohr? Wer war unser heimlicher Serienheld? Und würden wir uns das Ganze heute eigentlich noch einmal anschauen?
+
+Eine Reise zurück in die Zeit, als drei Fernsehprogramme völlig ausreichten, Videorekorder noch etwas Besonderes waren und wir wussten: Wenn die Titelmelodie läuft, ist jetzt erstmal Ruhe angesagt.
+
+Also macht es euch gemütlich und kommt mit auf eine kleine Zeitreise. Es wird nostalgisch, unterhaltsam und natürlich darf auch ein bisschen abgeschweift werden.
