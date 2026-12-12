@@ -62,6 +62,27 @@ def folge(item):
             f'<p class="info">{" · ".join(info)}</p>{text}{player}</article>')
 
 
+COUNTDOWN = """<div class="countdown" hidden data-ziel="ZIEL"><span><b></b><small>Tage</small></span><span><b></b><small>Stunden</small></span><span><b></b><small>Minuten</small></span><span><b></b><small>Sekunden</small></span></div>
+<script>
+(function () {
+  var kasten = document.querySelector(".countdown"), ziel = Date.parse(kasten.dataset.ziel), takt;
+  var felder = kasten.querySelectorAll("span"), namen = ["Tag", "Stunde", "Minute", "Sekunde"];
+  function lauf() {
+    var s = Math.floor((ziel - Date.now()) / 1000);
+    kasten.hidden = false;
+    if (s <= 0) { kasten.textContent = "Es ist so weit!"; kasten.className = "countdown fertig"; clearInterval(takt); return; }
+    [s / 86400, s / 3600 % 24, s / 60 % 60, s % 60].forEach(function (wert, i) {
+      var n = Math.floor(wert);
+      felder[i].querySelector("b").textContent = String(n).padStart(2, "0");
+      felder[i].querySelector("small").textContent = namen[i] + (n === 1 ? "" : (i ? "n" : "e"));
+    });
+  }
+  takt = setInterval(lauf, 1000);
+  lauf();
+})();
+</script>"""
+
+
 def naechste_folge():
     """Schreibt den Kasten "Nächste Folge" in index.html, Inhalt aus naechste-folge.txt."""
     werte, text, im_text = {"datum": "", "titel": ""}, [], False
@@ -76,18 +97,24 @@ def naechste_folge():
             text.append(wert.strip())
         elif im_text:
             text.append(zeile.strip())
-    tag, bald = None, werte["datum"].lower() == "demnächst"
+    tag, uhr, bald = None, None, werte["datum"].lower() == "demnächst"
     if werte["datum"] and not bald:
+        angabe = werte["datum"].lower().replace("uhr", " ").replace(",", " ").split()
         try:
-            tag = datetime.strptime(werte["datum"], "%d.%m.%Y").date()
-        except ValueError:
-            print("::warning::Datum bitte als TT.MM.JJJJ schreiben, z. B. 05.01.2027")
+            tag = datetime.strptime(angabe[0], "%d.%m.%Y").date()
+            if len(angabe) > 1:
+                uhr = datetime.strptime(angabe[1], "%H:%M").time()
+        except (ValueError, IndexError):
+            print("::warning::Datum bitte als TT.MM.JJJJ HH:MM schreiben, z. B. 05.01.2027 18:00")
     heute = datetime.now(ZoneInfo("Europe/Berlin")).date()
     if werte["titel"] and not (tag and tag < heute):
         absaetze = "\n".join(text).strip()
         kasten = f'<h3>{html.escape(werte["titel"])}</h3>'
         if tag:
-            kasten += f'<p class="info">Erscheint am {tag:%d.%m.%Y}</p>'
+            um = f" um\u00a0{uhr:%H:%M}\u00a0Uhr" if uhr else ""
+            kasten += f'<p class="info">Erscheint am {tag:%d.%m.%Y}{um}</p>'
+            ziel = datetime.combine(tag, uhr or datetime.min.time(), ZoneInfo("Europe/Berlin"))
+            kasten += COUNTDOWN.replace("ZIEL", ziel.isoformat())
         elif bald:
             kasten += '<p class="info">Erscheint demnächst</p>'
         kasten += "".join(f"<p>{html.escape(a.strip())}</p>"
