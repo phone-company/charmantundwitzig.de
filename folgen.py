@@ -76,8 +76,8 @@ def naechste_folge():
             text.append(wert.strip())
         elif im_text:
             text.append(zeile.strip())
-    tag = None
-    if werte["datum"]:
+    tag, bald = None, werte["datum"].lower() == "demnächst"
+    if werte["datum"] and not bald:
         try:
             tag = datetime.strptime(werte["datum"], "%d.%m.%Y").date()
         except ValueError:
@@ -88,6 +88,8 @@ def naechste_folge():
         kasten = f'<h3>{html.escape(werte["titel"])}</h3>'
         if tag:
             kasten += f'<p class="info">Erscheint am {tag:%d.%m.%Y}</p>'
+        elif bald:
+            kasten += '<p class="info">Erscheint demnächst</p>'
         kasten += "".join(f"<p>{html.escape(a.strip())}</p>"
                           for a in re.split(r"\n\s*\n", absaetze) if a.strip())
     else:
